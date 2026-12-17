@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blabbermouth"
+dynamic = ["version"]
+description = "See everything a command sends to the internet, and catch it leaking your email, your keys or your device ID."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Darshan" }]
+keywords = ["privacy", "telemetry", "proxy", "mitm", "https", "leak", "secrets", "ai-agents", "claude-code", "cli", "security", "network"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: Proxy Servers",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = [
+    "cryptography>=41",
+    "h2>=4.1,<5",
+]
+
+[project.optional-dependencies]
+# Lets the scanner read brotli and zstd request bodies. Without them, such
+# bodies are forwarded and reported as not decoded.
+full = ["brotli>=1.0", "zstandard>=0.21"]
+test = ["pytest>=7"]
+
+[project.scripts]
+blabbermouth = "blabbermouth.cli:entry"
+blab = "blabbermouth.cli:entry"
+
+[project.urls]
+Source = "https://github.com/Darshan4852/blabbermouth-py"
+Issues = "https://github.com/Darshan4852/blabbermouth-py/issues"
+"Node version" = "https://github.com/Darshan4852/blabbermouth"
+
+[tool.setuptools.dynamic]
+version = { attr = "blabbermouth.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+blabbermouth = ["assets/*", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
