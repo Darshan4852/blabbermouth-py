@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-17)
 
 The first version: a Python port of the Node.js
 [blabbermouth](https://github.com/Darshan4852/blabbermouth), with the same

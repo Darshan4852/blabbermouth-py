@@ -36,8 +36,7 @@ authority and [`h2`](https://pypi.org/project/h2/) for HTTP/2.
 ## Install
 
 ```bash
-pip install blabbermouth            # not on PyPI yet; until then:
-pip install git+https://github.com/Darshan4852/blabbermouth-py
+pip install blabbermouth
 pip install "blabbermouth[full]"    # also reads brotli and zstd bodies
 pipx install blabbermouth           # or keep it in its own environment
 ```
