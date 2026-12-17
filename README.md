@@ -29,7 +29,7 @@ hostname and device IDs are also found hashed with md5, sha1 or sha256. It
 tells you which host received them, in which header or JSON field, and which
 subprocess sent them (`curl ← zsh ← claude`).
 
-Python 3.9 or newer, on macOS and Linux. Two dependencies:
+Python 3.10 or newer, on macOS and Linux. Two dependencies:
 [`cryptography`](https://pypi.org/project/cryptography/) for the certificate
 authority and [`h2`](https://pypi.org/project/h2/) for HTTP/2.
 
@@ -178,7 +178,7 @@ Python 3.12), going out through that proxy:
 
 The test suite (196 tests, ported from the Node version's) passes on
 Python 3.11, 3.12 and 3.13 there, and GitHub Actions runs it with the demo on
-Ubuntu and macOS for Python 3.9 to 3.13. Not yet used by hand on macOS or
+Ubuntu and macOS for Python 3.10 to 3.14. Not yet used by hand on macOS or
 with interactive agent sessions. Reports of what works and what does not are
 welcome.
 

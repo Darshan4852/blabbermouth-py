@@ -115,9 +115,9 @@ class Origin:
         if stream.selected_alpn_protocol() == "h2":
             def on_request(s: H2Stream) -> None:
                 try:
-                    self._h2_request(conn, s)
+                    self._h2_request(s.conn, s)
                 finally:
-                    conn.stream_done(s)
+                    s.conn.stream_done(s)
 
             conn = H2Conn(stream, client_side=False, on_request=on_request)
             conn.thread.join()

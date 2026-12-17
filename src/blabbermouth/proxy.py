@@ -1082,6 +1082,9 @@ class BlabProxy:
             self._pools.add(pool)
 
         def on_request(stream: H2Stream) -> None:
+            # The reader thread can hand over a request before H2Conn()
+            # below has returned, so take the connection from the stream.
+            h2c = stream.conn
             try:
                 self._on_h2_request(conn, h2c, stream, pool)
             except Exception as err:  # noqa: BLE001

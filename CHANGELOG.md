@@ -19,6 +19,9 @@ command line, report, saved-run format and dashboard.
 
 Found while porting and testing, and fixed here:
 
+- An HTTP/2 request that arrived in the first instant of a connection could
+  go unanswered, because the reader thread handed it over before the
+  connection object was ready. It showed up as a hang on slow machines.
 - HTTP/2 was never offered to the watched command; every program fell back
   to HTTP/1.1.
 - A tunnel whose two ends had both closed stayed open for 30 seconds, so its

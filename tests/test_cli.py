@@ -112,7 +112,7 @@ def test_watched_command_runs_and_is_reported(tmp, origin):
     assert summary["exitCode"] == 7
     assert summary["totals"]["requests"] == 2
     assert records[0]["path"] == '/notify?topic=‹watched value "Project Nightingale"›'
-    assert records[0]["client"]["name"].startswith("python")
+    assert records[0]["client"]["name"].lower().startswith("python")
     dumped = json.dumps(records)
     assert "Nightingale%20" not in dumped and "topic=Project" not in dumped
 
