@@ -172,7 +172,7 @@ Python 3.12), going out through that proxy:
 
 The test suite (196 tests) passes on
 Python 3.11, 3.12 and 3.13 there, and GitHub Actions runs it with the demo on
-Ubuntu and macOS for Python 3.10 to 3.14. Not yet used by hand on macOS or
+Ubuntu for Python 3.10 to 3.14, and on macOS for 3.10 and 3.14. Not yet used by hand on macOS or
 with interactive agent sessions. Reports of what works and what does not are
 welcome.
 
