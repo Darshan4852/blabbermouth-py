@@ -170,7 +170,7 @@ Python 3.12), going out through that proxy:
 | gh 2.89 (a Go program, which on Linux reads `SSL_CERT_FILE`) | decrypted |
 | curl with `--block` and a watched value in its User-Agent | blocked, nothing sent |
 
-The test suite (196 tests) passes on
+The test suite (197 tests) passes on
 Python 3.11, 3.12 and 3.13 there, and GitHub Actions runs it with the demo on
 Ubuntu for Python 3.10 to 3.14, and on macOS for 3.10 and 3.14. Not yet used by hand on macOS or
 with interactive agent sessions. Reports of what works and what does not are
