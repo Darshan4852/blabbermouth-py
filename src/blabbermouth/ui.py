@@ -192,6 +192,14 @@ class Ui:
             daemon_threads = True
             allow_reuse_address = True
 
+            def handle_error(self, request: Any, client_address: Any) -> None:
+                # A browser that closes a tab or cancels a request mid-answer
+                # is normal; the default prints a traceback into the terminal.
+                err = sys.exc_info()[1]
+                if isinstance(err, OSError):
+                    return
+                sys.stderr.write(f"blabbermouth: dashboard error (carrying on): {err!r}\n")
+
         self._server = Server(("127.0.0.1", port), Handler)
         self.port = self._server.server_address[1]
         self.url = f"http://127.0.0.1:{self.port}/{self.token}/"

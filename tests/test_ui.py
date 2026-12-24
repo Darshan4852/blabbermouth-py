@@ -142,6 +142,24 @@ def test_another_site_cannot_delete_through_the_browser(tmp_path):
         ui.close()
 
 
+def test_a_client_that_hangs_up_prints_no_traceback(tmp_path, capsys):
+    import socket
+    import time
+    ui = start_ui(None, env=home_with(tmp_path, 1))
+    try:
+        port = urlsplit(ui.url).port
+        for junk in [b"\x16\x03\x01 not http\r\n\r\n", b"GET / HTTP/1.1\r\nHost: x\r\n\r\n"]:
+            sock = socket.create_connection(("127.0.0.1", port))
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, b"\x01\x00\x00\x00\x00\x00\x00\x00")
+            sock.sendall(junk)
+            sock.close()
+        time.sleep(0.5)
+        assert request(ui.url)[0] == 200
+    finally:
+        ui.close()
+    assert "Traceback" not in capsys.readouterr().err
+
+
 def test_page_menu_and_no_markup_writes():
     pages_line = PAGE_JS[PAGE_JS.index("const PAGES"):].split(";")[0]
     ids = re.findall(r"\['(\w+)', '", pages_line)

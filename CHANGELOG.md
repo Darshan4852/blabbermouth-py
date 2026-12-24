@@ -2,7 +2,9 @@
 
 ## 0.1.1 (2026-12-24)
 
-- Documentation and package metadata only; no change to how it works.
+- The `--ui` dashboard no longer prints a Python traceback into the terminal
+  when a browser closes a connection or sends something that is not HTTP.
+- Documentation and package metadata updates.
 
 ## 0.1.0 (2026-12-17)
 
