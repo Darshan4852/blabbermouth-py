@@ -89,9 +89,8 @@ report, so that code is written to stay fast and bounded on any input:
   60 seconds.
 
 The tests cover the limits, nonsense CONNECT targets, abandoned uploads,
-cancelled streams and idle HTTP/2 connections. The Node version's fuzz test
-and stress harness have not been ported yet, so this version has not been
-pushed as hard.
+cancelled streams and idle HTTP/2 connections. There is no fuzz test or
+stress harness yet.
 
 ## What it is not
 

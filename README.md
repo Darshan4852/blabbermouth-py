@@ -1,4 +1,4 @@
-# blabbermouth (Python)
+# blabbermouth
 
 **See everything a command sends to the internet, and catch it leaking your
 email, your keys or your device ID.**
@@ -8,10 +8,6 @@ blabbermouth -- claude
 blabbermouth -- pip install requests
 blabbermouth --redact -- <any command>
 ```
-
-This is the Python port of [blabbermouth](https://github.com/Darshan4852/blabbermouth),
-the Node.js tool. Same command line, same report, same saved runs and
-dashboard, installed with `pip`.
 
 It runs your command with its traffic routed through a local proxy, decrypts
 HTTPS with a certificate authority that exists only for that run, and looks in
@@ -116,8 +112,7 @@ blabbermouth tripwires               # what is being watched for (values masked)
 blabbermouth proxy                   # only the proxy, for programs you start yourself
 ```
 
-Saved runs live in `~/.blabbermouth` (or `$BLABBERMOUTH_HOME`), in the same
-format as the Node version, so either one can read the other's.
+Saved runs live in `~/.blabbermouth` (or `$BLABBERMOUTH_HOME`).
 
 ## Behind a proxy
 
@@ -175,7 +170,7 @@ Python 3.12), going out through that proxy:
 | gh 2.89 (a Go program, which on Linux reads `SSL_CERT_FILE`) | decrypted |
 | curl with `--block` and a watched value in its User-Agent | blocked, nothing sent |
 
-The test suite (196 tests, ported from the Node version's) passes on
+The test suite (196 tests) passes on
 Python 3.11, 3.12 and 3.13 there, and GitHub Actions runs it with the demo on
 Ubuntu and macOS for Python 3.10 to 3.14. Not yet used by hand on macOS or
 with interactive agent sessions. Reports of what works and what does not are
@@ -199,17 +194,12 @@ welcome.
   few megabytes of a body are searched.
 - **Very long sessions keep the most recent 10,000 requests in detail.** The
   totals, leaks and hosts in the report still count every request.
-
-### Compared with the Node version
-
-- The proxy uses a thread per connection rather than an event loop. Fine for
-  a command's traffic; the Node version is faster under heavy load.
-- The Node version's stress harness, fuzz test and the tests of the
-  dashboard's graph drawing were not ported. The dashboard itself (the same
-  page) is.
-- On macOS, Python cannot load a certificate from memory, so each
-  per-host certificate's key passes through a private temporary file for an
-  instant (see [SECURITY.md](SECURITY.md)). The CA's own key never does.
+- **The proxy uses a thread per connection.** That is fine for one command's
+  traffic, but it is not built for heavy load.
+- **On macOS, each per-host certificate's key passes through a private
+  temporary file for an instant**, because Python cannot load a certificate
+  from memory there (see [SECURITY.md](SECURITY.md)). The CA's own key never
+  does.
 
 ## Development
 

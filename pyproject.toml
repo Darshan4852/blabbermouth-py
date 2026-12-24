@@ -47,7 +47,6 @@ blab = "blabbermouth.cli:entry"
 [project.urls]
 Source = "https://github.com/Darshan4852/blabbermouth-py"
 Issues = "https://github.com/Darshan4852/blabbermouth-py/issues"
-"Node version" = "https://github.com/Darshan4852/blabbermouth"
 
 [tool.setuptools.dynamic]
 version = { attr = "blabbermouth.__version__" }

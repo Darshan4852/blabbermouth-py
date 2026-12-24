@@ -1,10 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-12-24)
+
+- Documentation and package metadata only; no change to how it works.
+
 ## 0.1.0 (2026-12-17)
 
-The first version: a Python port of the Node.js
-[blabbermouth](https://github.com/Darshan4852/blabbermouth), with the same
-command line, report, saved-run format and dashboard.
+The first version.
 
 - Proxy with an ephemeral CA: HTTP/1.1, HTTP/2 with trailers, WebSocket,
   plain HTTP, opaque tunnels, upstream HTTP proxy chaining with `NO_PROXY`
@@ -15,9 +17,9 @@ command line, report, saved-run format and dashboard.
 - Terminal report, `--live`, `--ui` dashboard, HTML, HAR and JSON output,
   saved runs with `last`, `runs`, `dashboard`, `delete`, `tripwires`,
   `forget`, `proxy` and `demo`.
-- 196 tests ported from the Node version's suite.
+- 196 tests.
 
-Found while porting and testing, and fixed here:
+Fixed before the first release:
 
 - An HTTP/2 request that arrived in the first instant of a connection could
   go unanswered, because the reader thread handed it over before the

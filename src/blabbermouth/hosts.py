@@ -106,7 +106,7 @@ def is_ipv6(host: str) -> bool:
 
 
 def is_ip(host: str) -> int:
-    """4, 6 or 0, like Node's net.isIP."""
+    """4 for an IPv4 address, 6 for IPv6, 0 for anything else."""
     return 4 if is_ipv4(host) else 6 if is_ipv6(host) else 0
 
 

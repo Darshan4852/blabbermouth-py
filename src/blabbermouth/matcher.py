@@ -2,9 +2,9 @@
 
 Every outgoing request is checked against a few hundred needles at once: each
 personal value in several encodings (plain, base64 at three alignments,
-md5/sha1/sha256 digests). The Node version builds an Aho-Corasick automaton;
-in Python a ``bytes.find`` loop per needle runs in C and is faster for the
-needle counts that occur here, while giving the same answers: every
+md5/sha1/sha256 digests). A ``bytes.find`` loop per needle runs in C and is
+faster than an Aho-Corasick automaton for the needle counts that occur here,
+while giving the same answers: every
 occurrence counted (overlapping ones too) and the index of the first one.
 """
 

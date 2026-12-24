@@ -3,7 +3,7 @@
 Written by hand to be linear: one pass finds the places a token could start,
 and each attempt either does a bounded amount of work or consumes what it
 looked at. A regular expression for JSON Web Tokens took seconds on text like
-"eyJ-eyJ-eyJ-..." in the Node version, which is why this exists.
+"eyJ-eyJ-eyJ-...", which is why this exists.
 """
 
 from __future__ import annotations
